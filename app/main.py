@@ -9,8 +9,8 @@ from fastapi import Depends, FastAPI, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from app.agents.assistant import LLMNotConfiguredError, PersonalAssistant
 from app.config import settings
+from app.errors import LLMNotConfiguredError
 from app.ingestion.ingest import IngestResult, ingest_documents
 from app.rag.retriever import Retriever
 from app.rate_limit import RateLimiter, enforce_rate_limit
@@ -22,7 +22,11 @@ def get_retriever() -> Retriever:
 
 
 @lru_cache(maxsize=1)
-def get_assistant() -> PersonalAssistant:
+def get_assistant():
+    # Defer LangChain/Groq imports until the first /api/chat request to keep
+    # startup memory low on 512 MiB hosts.
+    from app.agents.assistant import PersonalAssistant
+
     return PersonalAssistant(retriever=get_retriever())
 
 

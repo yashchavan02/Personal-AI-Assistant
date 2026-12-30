@@ -12,7 +12,7 @@ import chromadb
 
 from app.config import settings
 from app.rag.embeddings import (
-    SentenceTransformerEmbeddings,
+    ONNXMiniLMEmbeddings,
     get_collection,
     get_embedder,
 )
@@ -143,7 +143,7 @@ def delete_collection_if_exists(client: chromadb.api.ClientAPI, name: str) -> No
 def ingest_documents(
     documents_dir: Path | str | None = None,
     collection: chromadb.api.models.Collection.Collection | None = None,
-    embedder: SentenceTransformerEmbeddings | None = None,
+    embedder: ONNXMiniLMEmbeddings | None = None,
     rebuild: bool = False,
     chunk_size: int | None = None,
     chunk_overlap: int | None = None,

@@ -11,6 +11,7 @@ from langchain_core.tools import tool
 from langchain_groq import ChatGroq
 
 from app.config import settings
+from app.errors import LLMNotConfiguredError
 from app.rag.retriever import Retriever, format_context
 
 
@@ -53,10 +54,6 @@ SYSTEM_PROMPT = build_system_prompt(settings.owner_name, settings.owner_role, se
 
 
 _UNSET = object()
-
-
-class LLMNotConfiguredError(RuntimeError):
-    """Raised when a chat request arrives without a usable Groq API key."""
 
 
 @dataclass(frozen=True)

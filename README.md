@@ -1,6 +1,6 @@
 # Portfolio Assistant — Backend
 
-FastAPI + LangChain (`create_agent`) + Groq + Sentence Transformers + ChromaDB backend for the portfolio capsule assistant.
+FastAPI + LangChain (`create_agent`) + Groq + ONNX all-MiniLM-L6-v2 + ChromaDB backend for the portfolio capsule assistant.
 
 ## Structure
 
@@ -10,7 +10,7 @@ backend/
 │   ├── main.py              # FastAPI routes (/api/chat, /api/ingest, /api/health, ...)
 │   ├── config.py            # Settings loaded from backend/.env
 │   ├── agents/assistant.py  # Third-person portfolio agent prompt + LangChain tool agent
-│   ├── rag/                 # Sentence Transformers embeddings + ChromaDB retriever
+│   ├── rag/                 # ONNX MiniLM embeddings (no PyTorch) + ChromaDB retriever
 │   └── ingestion/ingest.py  # Markdown chunking, <!-- comment --> stripping, indexing CLI
 ├── documents/               # Public markdown knowledge base about you
 ├── storage/chroma_db/       # Persistent local ChromaDB data

@@ -29,8 +29,9 @@ dist/
 htmlcov/
 coverage.xml
 
-# Generated local ChromaDB index (rebuild with `python -m app.ingestion.ingest`)
+# Generated local ChromaDB index and downloaded ONNX embedding model
 storage/chroma_db/
+storage/onnx_models/
 
 # Logs and OS/editor files
 *.log

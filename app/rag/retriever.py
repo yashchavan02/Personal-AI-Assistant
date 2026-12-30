@@ -9,7 +9,7 @@ import chromadb
 
 from app.config import settings
 from app.rag.embeddings import (
-    SentenceTransformerEmbeddings,
+    ONNXMiniLMEmbeddings,
     get_collection,
     get_embedder,
 )
@@ -28,7 +28,7 @@ class Retriever:
     def __init__(
         self,
         collection: chromadb.api.models.Collection.Collection | None = None,
-        embedder: SentenceTransformerEmbeddings | None = None,
+        embedder: ONNXMiniLMEmbeddings | None = None,
     ) -> None:
         self.embedder = embedder or get_embedder()
         self.collection = collection or get_collection(embedder=self.embedder)
